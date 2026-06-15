@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import HomeHeader, { Logo } from "@/src/components/HomeHeader";
 import RoadmapQuiz from "@/src/components/RoadmapQuiz";
 import NewsletterForm from "@/src/components/NewsletterForm";
+import SocialProof from "@/src/components/SocialProof";
 
 const icons: Record<string, ReactNode> = {
   arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
@@ -83,10 +84,10 @@ const whyRoadmaps = [
   },
 ] as const;
 
-const audience = [
+const audience  = [
   {
     icon: "rocket",
-    title: "Absolute Beginners",
+      title: "Absolute Beginners",
     text: "Starting from scratch? We provide a step-by-step guide to get you from hello world to your first job.",
   },
   {
@@ -103,7 +104,7 @@ const audience = [
 
 const footerGroups = [
   { title: "Explore", links: [["Roadmaps", "/docs/all-roadmaps"], ["Resources", "/docs/resources"], ["Guides", "/docs/study-guide"], ["Docs", "/docs/quick-start"]] },
-  { title: "Community", links: [["GitHub", "https://github.com/Demon-Die/DemonTechRoadmap"], ["Discord", "https://discord.gg/yWtjK2Tb8T"], ["Twitter", "https://twitter.com"], ["Contribute", "/docs/contributing"]] },
+  { title: "Community", links: [["GitHub", "https://github.com/Demon-Die/DemonTechRoadmap"], ["Discord", "https://discord.gg/yWtjK2Tb8T"], ["Twitter", "https://twitter.com/DemonDie"], ["Contribute", "/docs/contributing"]] },
   { title: "Legal", links: [["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["MIT License", "https://github.com/Demon-Die/DemonTechRoadmap/blob/main/LICENSE"]] },
 ] as const;
 
@@ -216,28 +217,7 @@ export default function Home() {
 
           <RoadmapQuiz />
 
-          <section className="rounded-lg border border-zinc-800 bg-[#08090f]/90 p-6">
-            <p className="text-[11px] font-black uppercase text-zinc-500">Community Impact</p>
-            <h2 className="mt-3 text-2xl font-black text-white">Open source & community driven</h2>
-            <p className="mt-2 text-sm text-zinc-400">We learn, build, and grow together.</p>
-            <div className="mt-7 grid grid-cols-4 divide-x divide-zinc-800 text-center">
-              {[["20+", "Contributors"], ["500+", "GitHub Stars"], ["100+", "Pull Requests"], ["50+", "Roadmap Updates"]].map(([value, label]) => (
-                <div className="px-2" key={label}>
-                  <div className="text-2xl font-black text-white">{value}</div>
-                  <div className="mt-2 text-[11px] text-zinc-500">{label}</div>
-                </div>
-              ))}
-            </div>
-            <div className="mt-8 flex items-center">
-              {["RS", "AK", "JD", "MP", "SN", "LV", "RT", "YU", "GH"].map((avatar, index) => (
-                <span className="-ml-2 grid h-9 w-9 place-items-center rounded-full border-2 border-[#08090f] bg-gradient-to-br from-zinc-200 to-zinc-700 text-[10px] font-black text-black first:ml-0" key={avatar + index}>{avatar}</span>
-              ))}
-              <span className="-ml-2 grid h-9 w-9 place-items-center rounded-full border-2 border-[#08090f] bg-zinc-900 text-[11px] font-black text-white">+15</span>
-            </div>
-            <Link className="mt-6 inline-flex items-center gap-2 text-sm font-black text-zinc-500 hover:text-red-400" href="https://github.com/Demon-Die/DemonTechRoadmap">
-              View on GitHub <Icon className="h-4 w-4" name="arrow" />
-            </Link>
-          </section>
+          <SocialProof />
         </div>
 
         <section className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -278,7 +258,7 @@ export default function Home() {
             <NewsletterForm />
           </div>
         </div>
-        <p className="mx-auto mt-5 max-w-[1540px] text-center text-sm text-zinc-500">© 2024 DemonTech. Built with <span className="text-zinc-600">♥</span> for developers.</p>
+        <p className="mx-auto mt-5 max-w-[1540px] text-center text-sm text-zinc-500">© {new Date().getFullYear()} DemonTech. Built with <span className="text-zinc-600">♥</span> for developers.</p>
       </footer>
     </main>
   );

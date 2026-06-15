@@ -181,12 +181,12 @@ export default function DashboardPage() {
     const learningHours = Math.round(roadmaps.reduce((sum, roadmap) => sum + (roadmap.completed / roadmap.totalNodes) * roadmap.estimatedHours, 0));
     const weeklyStreak = totalCompleted > 0 ? Math.min(7, Math.max(1, Math.ceil(totalCompleted / 4))) : 0;
     const badges = [
-      { label: "First Topic", unlocked: totalCompleted >= 1 },
-      { label: "Ten Topic Run", unlocked: totalCompleted >= 10 },
-      { label: "Note Taker", unlocked: totalNotes >= 3 },
-      { label: "Roadmap Focus", unlocked: activeRoadmap.percentage >= 25 },
-      { label: "Halfway Hunter", unlocked: activeRoadmap.percentage >= 50 },
-      { label: "Completion Lead", unlocked: roadmaps.some((roadmap) => roadmap.percentage === 100) },
+      { label: "First Topic", unlocked: totalCompleted >= 1, hint: "Complete your first topic" },
+      { label: "Ten Topic Run", unlocked: totalCompleted >= 10, hint: "Complete 10 topics" },
+      { label: "Note Taker", unlocked: totalNotes >= 3, hint: "Save 3 notes" },
+      { label: "Roadmap Focus", unlocked: activeRoadmap.percentage >= 25, hint: "Reach 25% on a roadmap" },
+      { label: "Halfway Hunter", unlocked: activeRoadmap.percentage >= 50, hint: "Reach 50% on a roadmap" },
+      { label: "Completion Lead", unlocked: roadmaps.some((roadmap) => roadmap.percentage === 100), hint: "Finish a complete roadmap" },
     ];
 
     return {
@@ -255,6 +255,20 @@ export default function DashboardPage() {
               </div>
             </div>
           </section>
+          
+          {dashboard.totalCompleted === 0 && dashboard.totalBookmarks === 0 && dashboard.totalNotes === 0 && (
+            <section className="mt-6 rounded-md border border-zinc-800 bg-[#050505] p-10 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+              <Icon className="mx-auto h-12 w-12 text-zinc-600" name="target" />
+              <h2 className="mt-4 text-2xl font-black text-white">Welcome to DemonTech Roadmap!</h2>
+              <p className="mx-auto mt-3 max-w-xl text-zinc-400">
+                It looks like you are just getting started. Choose a roadmap, complete your first topic, and your progress will appear here automatically.
+              </p>
+              <Link className="mt-8 inline-flex items-center gap-2 rounded-md bg-red-600 px-6 py-3 font-black text-white transition hover:bg-red-500" href="/docs/all-roadmaps">
+                Explore Roadmaps
+                <Icon className="h-4 w-4" name="arrow" />
+              </Link>
+            </section>
+          )}
 
           <section className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard icon="check" label="Completed topics" value={String(dashboard.totalCompleted)} />
@@ -299,7 +313,10 @@ export default function DashboardPage() {
                 {dashboard.badges.map((badge) => (
                   <div className={`flex items-center gap-3 rounded-md border p-3 ${badge.unlocked ? "border-zinc-700 bg-zinc-900 text-zinc-100" : "border-zinc-900 bg-[#050505] text-zinc-600"}`} key={badge.label}>
                     <Icon className={`h-5 w-5 ${badge.unlocked ? "text-red-500" : "text-zinc-700"}`} name="badge" />
-                    <span className="text-sm font-bold">{badge.label}</span>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-bold">{badge.label}</span>
+                      <span className="text-[10px] text-zinc-500">{badge.hint}</span>
+                    </div>
                     <span className="ml-auto text-[10px] font-black uppercase tracking-wider">{badge.unlocked ? "Unlocked" : "Locked"}</span>
                   </div>
                 ))}

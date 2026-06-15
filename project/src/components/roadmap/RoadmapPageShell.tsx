@@ -240,8 +240,8 @@ export function RoadmapPageShell(props: RoadmapPageShellProps) {
 
   const completedCount = completedIds.size;
   const progressPercentage = Math.round((completedCount / props.roadmapNodes.length) * 100);
-  const nextNode = props.roadmapNodes.find((node) => !completedIds.has(node.id)) ?? props.roadmapNodes[props.roadmapNodes.length - 1];
-  const nextNodeId = nextNode?.id;
+  const nextNode = completedCount === 0 ? props.roadmapNodes[0] : (props.roadmapNodes.find((node) => !completedIds.has(node.id)) ?? props.roadmapNodes[props.roadmapNodes.length - 1]);
+  const nextNodeId = completedCount === 0 ? undefined : nextNode?.id;
   const currentLevel = props.stageSummaries.find((stage) => props.roadmapNodes.filter((node) => node.stage === stage.stage).some((node) => !completedIds.has(node.id)))?.stage ?? "Expert";
   const noteCount = Object.values(notes).filter((note) => note.trim()).length;
   const stageProgress = props.stageSummaries.map((summary) => {
@@ -1146,6 +1146,9 @@ function ResourceLinks({ resources }: { resources: Resource[] }) {
  */
 export function ResourceMatrix({ title, resourcesByCategory }: { title: string; resourcesByCategory: Array<{ category: string; resources: Resource[] }> }) {
   const [isOpen, setIsOpen] = useState(false);
+  const activeCategories = resourcesByCategory.filter(cat => cat.resources.length > 0);
+
+  if (activeCategories.length === 0) return null;
 
   return (
     <section className="mt-6 rounded-md border border-zinc-800 bg-zinc-950 overflow-hidden">
@@ -1163,7 +1166,7 @@ export function ResourceMatrix({ title, resourcesByCategory }: { title: string; 
       {isOpen && (
         <div className="px-5 pb-5 border-t border-zinc-900 animate-in slide-in-from-top-1 duration-200">
           <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            {resourcesByCategory.map(({ category, resources }) => (
+            {activeCategories.map(({ category, resources }) => (
               <section className="border-t border-zinc-900 pt-4 first:border-t-0 lg:first:border-t" key={category}>
                 <h3 className="text-sm font-black text-white">{category}</h3>
                 <div className="mt-3 space-y-2">

@@ -187,10 +187,37 @@ const categoryFilters: RoadmapCategory[] = ["All Categories", "Frontend", "Backe
 const skillFilters: SkillLevel[] = ["All Levels", "Beginner", "Intermediate", "Advanced", "Expert"];
 type SortOption = "Default" | "A-Z" | "Most Topics" | "Beginner First" | "Recently Updated";
 
+function NotifyButton({ slug }: { slug: string }) {
+  const storageKey = `notify-${slug}`;
+  const [notified, setNotified] = useState(() => {
+    if (typeof window !== "undefined") {
+      return localStorage.getItem(storageKey) === "true";
+    }
+    return false;
+  });
+
+  const handleNotify = () => {
+    if (typeof window !== "undefined") {
+      localStorage.setItem(storageKey, "true");
+      setNotified(true);
+    }
+  };
+
+  return notified ? (
+    <button disabled className="mt-5 rounded-md border border-emerald-500/20 bg-emerald-500/10 px-4 py-2 text-xs font-bold text-emerald-400 transition cursor-default">
+      You&apos;ll be notified!
+    </button>
+  ) : (
+    <button onClick={handleNotify} className="mt-5 rounded-md border border-zinc-700 px-4 py-2 text-xs font-bold text-zinc-300 transition hover:bg-white/5">
+      Notify me
+    </button>
+  );
+}
+
 const comingSoonCards = [
-  { title: "Cybersecurity Engineer", category: "Backend", detail: "Networking, ethical hacking, SIEM, threat modeling, and incident response." },
-  { title: "AI / ML Engineer", category: "Data", detail: "LLMs, model training, deployment, MLOps and prompt engineering." },
-  { title: "Cloud Architect", category: "DevOps", detail: "AWS, GCP, Azure, infrastructure as code, cost optimization." },
+  { title: "Cybersecurity Engineer", category: "Backend", detail: "Networking, ethical hacking, SIEM, threat modeling, and incident response.", slug: "cybersecurity" },
+  { title: "AI / ML Engineer", category: "Data", detail: "LLMs, model training, deployment, MLOps and prompt engineering.", slug: "ai-ml" },
+  { title: "Cloud Architect", category: "DevOps", detail: "AWS, GCP, Azure, infrastructure as code, cost optimization.", slug: "cloud-architect" },
 ];
 const beginnerPath = [
   { label: "Start with Git", href: "/roadmaps/git", detail: "Learn commits, branches, remotes, and pull requests." },
@@ -797,6 +824,9 @@ export default function AllRoadmaps() {
                           </div>
                           <div className="mt-5">
                             <span className="text-xs font-bold text-zinc-700">{card.category} Roadmap</span>
+                            <div className="mt-4">
+                              <NotifyButton slug={card.slug} />
+                            </div>
                           </div>
                         </div>
                       </ScrollReveal>

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       "Community-driven roadmaps that help beginners learn technology through clear learning paths, curated resources, and project-focused growth.",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/api/og",
         width: 1200,
         height: 630,
         alt: "DemonTech Roadmap preview",
